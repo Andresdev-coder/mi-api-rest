@@ -20,3 +20,19 @@ export const crearUsuario = async (req, res) => {
         res.status(400).json({ mensaje: 'Error al guardar el usuario', error: error.message });
     }
 };
+
+// 3. Eliminar usuario por id
+export const eliminarUsuario = async (req, res) => {
+    try {
+        const { id } = req.params;
+        const usuarioEliminado = await Usuario.findByIdAndDelete(id);
+
+        if (!usuarioEliminado) {
+            return res.status(404).json({ mensaje: 'Usuario no encontrado' });
+        }
+
+        res.status(200).json({ mensaje: 'Usuario eliminado correctamente', usuarioEliminado });
+    } catch (error) {
+        res.status(500).json({ mensaje: 'Error al eliminar el usuario', error: error.message });
+    }
+};
