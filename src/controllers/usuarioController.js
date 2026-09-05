@@ -10,7 +10,22 @@ export const obtenerUsuarios = async (req, res) => {
     }
 };
 
-// 2. Crear un nuevo usuario (Equivalente a tu insert, pero desde la API)
+// 2. Obtener un usuario por su id de MongoDB
+export const obtenerUsuarioPorId = async (req, res) => {
+    try {
+        const usuario = await Usuario.findById(req.params.id);
+
+        if (!usuario) {
+            return res.status(404).json({ mensaje: 'Usuario no encontrado' });
+        }
+
+        res.status(200).json(usuario);
+    } catch (error) {
+        res.status(400).json({ mensaje: 'Id de usuario inválido', error: error.message });
+    }
+};
+
+// 3. Crear un nuevo usuario (Equivalente a tu insert, pero desde la API)
 export const crearUsuario = async (req, res) => {
     try {
         const nuevoUsuario = new Usuario(req.body);
@@ -21,7 +36,7 @@ export const crearUsuario = async (req, res) => {
     }
 };
 
-// 3. Eliminar usuario por id
+// 4. Eliminar usuario por id
 export const eliminarUsuario = async (req, res) => {
     try {
         const { id } = req.params;
